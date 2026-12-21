@@ -155,6 +155,7 @@ public final class SmashDamage extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void damage(EntityDamageEvent e) {
         if (!(e.getEntity() instanceof Damageable entity) || entity instanceof Boss) return;
+        if (entity.isInvulnerable() || entity instanceof Player player && player.getGameMode().isInvulnerable()) return;
         double add = e.getFinalDamage() * getConfig().getDouble("multiplier.damageAddition") + random.nextDouble(0, 5);
 
         if (e instanceof EntityDamageByEntityEvent hasEntity) if (hasEntity.isCritical()) add = add * getConfig().getDouble("multiplier.critical");
